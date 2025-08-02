@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html><head>
+<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.0/aframe/build/aframe-ar.js"></script>
+</head><body style="margin:0;overflow:hidden">
+<a-scene embedded arjs="sourceType:webcam;debugUIEnabled:false;detectionMode:mono_and_matrix;matrixCodeType:3x3;">
+<a-assets><a-asset-item id="font" src="https://cdn.aframe.io/fonts/Exo2Bold.fnt"></a-asset-item></a-assets>
+<a-marker type="pattern" url="InoBalkan.patt">
+<a-plane id="vcardBtn" position="1.2 0.5 0" rotation="-90 0 0" width="1" height="1" color="#f39c12"><a-animation attribute="position" from="1.2 -1 0" to="1.2 0.5 0" dur="1000" delay="800" easing="ease-out"></a-animation><a-text value="Save\nContact" align="center" color="white" font="#font"></a-text></a-plane></a-marker>
+<a-entity camera></a-entity>
+</a-scene>
+<script type="module">
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+import { getFirestore, doc, setDoc, increment } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
+const firebaseConfig = // Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+ {
+  apiKey: "AIzaSyDi_81wWixril-Iw3nRQ2ol4O0gSGZflTA",
+  authDomain: "ar-cards-macedonia.firebaseapp.com",
+  projectId: "ar-cards-macedonia",
+  storageBucket: "ar-cards-macedonia.firebasestorage.app",
+  messagingSenderId: "292977699029",
+  appId: "1:292977699029:web:f2d8b2f7f653f17e06da5c"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);;
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const clientId = 'InoBalkan2025';
+async function trackClick(buttonName) {
+  const docRef = doc(db, 'analytics', clientId);
+  await setDoc(docRef, { [buttonName]: increment(1) }, { merge: true });
+}
+window.addEventListener('load', () => {
+
+document.querySelector('#vcardBtn').addEventListener('click',()=>{trackClick('saveContact');window.location.href='data:text/vcard;charset=utf-8,BEGIN%3AVCARD%0AVERSION%3A3.0%0AN%3ADijana%20Beric%0AORG%3AInoBalkan%0ATEL%3BTYPE%3DWORK%2CVOICE%3A%2B381%2061%202527238%0AEMAIL%3Aoffice%40inobalkan.com%0AURL%3Awww.inobalkan.com%0AEND%3AVCARD'});
+});
+</script></body></html>

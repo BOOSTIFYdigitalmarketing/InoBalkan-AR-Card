@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head><title>InoBalkan2025 - Analytics Dashboard</title><style>body{font-family:sans-serif;padding:2em;background:#f4f4f4;}h1{color:#333;}#stats{background:white;padding:2em;border-radius:8px;box-shadow:0 0 10px rgba(0,0,0,0.1)}ul{list-style-type:none;padding:0}li{font-size:1.2em;margin-bottom:0.5em}</style>
+</head><body><h1>Analytics Dashboard: InoBalkan2025</h1><div id="stats">Loading stats...</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
+const firebaseConfig = // Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+ {
+  apiKey: "AIzaSyDi_81wWixril-Iw3nRQ2ol4O0gSGZflTA",
+  authDomain: "ar-cards-macedonia.firebaseapp.com",
+  projectId: "ar-cards-macedonia",
+  storageBucket: "ar-cards-macedonia.firebasestorage.app",
+  messagingSenderId: "292977699029",
+  appId: "1:292977699029:web:f2d8b2f7f653f17e06da5c"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);;
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const statsDiv = document.getElementById('stats');
+onSnapshot(doc(db, "analytics", "InoBalkan2025"), (doc) => {
+    if (doc.exists()) {
+        const data = doc.data(); let html = '<ul>';
+        for (const [key, value] of Object.entries(data)) { html += `<li><strong>${key}:</strong> ${value} clicks</li>`; }
+        statsDiv.innerHTML = html + '</ul>';
+    } else { statsDiv.innerHTML = "No analytics data yet. Clicks will appear here in real-time."; }
+});
+</script></body></html>
